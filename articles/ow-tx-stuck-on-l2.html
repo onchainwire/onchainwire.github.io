@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transaction Stuck on an L2? Check Nonce, Gas and Replacement Rules First — Onchain Wire</title>
+<meta name="description" content="Status pending. The balance has already moved in your head, but the explorer shows a hash that sits still, or nothing at all. On an L2, a stuck transfer is usually not a…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://onchainwire.github.io/articles/ow-tx-stuck-on-l2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Onchain Wire">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Transaction Stuck on an L2? Check Nonce, Gas and Replacement Rules First — Onchain Wire">
+<meta property="og:description" content="Status pending. The balance has already moved in your head, but the explorer shows a hash that sits still, or nothing at all. On an L2, a stuck transfer is usually not a…">
+<meta property="og:url" content="https://onchainwire.github.io/articles/ow-tx-stuck-on-l2.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Transaction Stuck on an L2? Check Nonce, Gas and Replacement Rules First — Onchain Wire">
+<meta name="twitter:description" content="Status pending. The balance has already moved in your head, but the explorer shows a hash that sits still, or nothing at all. On an L2, a stuck transfer is usually not a…">
+<meta name="google-site-verification" content="nI6Y41ajfFB4yxgxfSoS1_y-zXlZExpaAFL_ACVQnuE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='3'%20fill='%230b0f0c'%20stroke='%234ade80'%20stroke-width='1.5'/%3E%3Ctext%20x='16'%20y='21'%20font-size='11'%20font-family='Consolas,monospace'%20font-weight='700'%20text-anchor='middle'%20fill='%234ade80'%3EOW%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="Onchain Wire" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="article:published_time" content="2026-11-05T07:45:00+00:00">
+<meta property="article:section" content="Troubleshooting">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://onchainwire.github.io/articles/ow-tx-stuck-on-l2.html#article", "headline": "Transaction Stuck on an L2? Check Nonce, Gas and Replacement Rules First", "description": "Status pending. The balance has already moved in your head, but the explorer shows a hash that sits still, or nothing at all. On an L2, a stuck transfer is usually not a…", "datePublished": "2026-11-05T07:45:00+00:00", "dateModified": "2026-11-05T07:45:00+00:00", "inLanguage": "en", "articleSection": "Troubleshooting", "url": "https://onchainwire.github.io/articles/ow-tx-stuck-on-l2.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://onchainwire.github.io/articles/ow-tx-stuck-on-l2.html"}, "author": {"@type": "Organization", "name": "Onchain Wire Support Desk"}, "publisher": {"@type": "Organization", "name": "Onchain Wire", "url": "https://onchainwire.github.io/"}, "isPartOf": {"@type": "Blog", "name": "Onchain Wire", "url": "https://onchainwire.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onchainwire.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Archive", "item": "https://onchainwire.github.io/archive.html"}, {"@type": "ListItem", "position": 3, "name": "Transaction Stuck on an L2? Check Nonce, Gas and Replacement Rules First", "item": "https://onchainwire.github.io/articles/ow-tx-stuck-on-l2.html"}]}]}</script>
+</head>
+<body class="t-wire">
+<header class="wire-head"><div class="wrap">
+<div class="cmd"><span class="user">onchain@wire</span>:<span class="path">~</span>$ <span class="cmdtext">tail -f feed.log</span><span class="cursor">▊</span></div>
+<div class="wire-bar"><a class="wire-brand" href="../index.html">ONCHAIN WIRE</a>
+<nav><a href="../index.html">home</a><a href="../archive.html">archive</a><a href="../about.html">about</a><a href="../feed.xml">rss</a></nav>
+<span class="status">● LINK OK</span></div></div></header><main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="../archive.html">Archive</a><span>/</span><span class="crumb-here">Transaction Stuck on an L2? Check Nonce, Gas and Replacement Rules First</span></nav>
+<article class="post">
+<header class="post-head"><span class="kicker">Troubleshooting</span>
+<h1>Transaction Stuck on an L2? Check Nonce, Gas and Replacement Rules First</h1>
+<p class="dek">Status pending. The balance has already moved in your head, but the explorer shows a hash that sits still, or nothing at all. On an L2, a stuck transfer is usually not a…</p>
+<div class="meta"><span>By Onchain Wire Support Desk</span><span class="dot">·</span><span>2026-11-05</span><span class="dot">·</span><span>5 min read</span></div></header>
+<div class="post-body"><h1>Transaction Stuck on an L2? Check Nonce, Gas and Replacement Rules First</h1>
+<p>Status pending. The balance has already moved in your head, but the explorer shows a hash that sits still, or nothing at all. On an L2, a stuck transfer is usually not a bridge failure. It is a transaction competing for inclusion, or one your wallet cannot replace yet.</p>
+<p>Start with the hash and the nonce. Those two fields decide whether you should wait, replace, or fill a gap.</p>
+<p><em>Onchain Wire Support Desk</em></p>
+<h2>Read the symptom before touching anything</h2>
+<p>Open wallet activity and copy the transaction hash before pressing anything. Then open the explorer for the L2 where you sent it. Record the status, nonce, from address, gas limit, max fee, max priority fee, and the time it was submitted.</p>
+<ul>
+<li>No hash in wallet history: the wallet may never have broadcast. Check the RPC endpoint and any error shown at signing.</li>
+<li>Hash found, status pending: the transaction reached a node or sequencer. It is waiting for inclusion.</li>
+<li>Hash not found on the explorer: the transaction may have been dropped, or it went to a different network or RPC.</li>
+<li>Hash found, status success: the L2 included it. If the app still says pending, stop replacing and check the app or bridge indexer.</li>
+</ul>
+<p>A pending transaction is not a lost transaction. It is a nonce slot waiting for a block.</p>
+<h2>Check the nonce against the chain</h2>
+<p>The nonce is the account's transaction counter. Every included transaction from an EOA uses the next nonce in order, even if execution reverts. A failed transaction still consumes its nonce.</p>
+<ol>
+<li>Compare the wallet's next nonce with the network's latest nonce for your address.</li>
+<li>If the pending nonce is higher than the latest nonce, one or more queued transactions occupy the next slots.</li>
+<li>If nonce N is missing while N+1 is pending, you have a gap. Nothing after the gap can be included until N is filled.</li>
+<li>If the wallet nonce and the chain nonce disagree after a restore or RPC switch, save your hashes, then reset the wallet's activity data and resync.</li>
+</ol>
+<p>To fill a gap, send a zero-value transfer to yourself with the missing nonce, or replace the stuck transaction with the same nonce. Do not keep sending higher-nonce transactions; they queue behind the gap.</p>
+<h2>Check whether the fee cap fits the chain</h2>
+<p>On an L2, the fee usually covers execution on the L2 plus data availability or settlement costs on the layer below, and <a href="https://docs.optimism.io/">the Optimism documentation</a> breaks down how those two parts are priced. The formula depends on the network, but the rule is the same: if your maximum fee is below what the chain requires, the transaction waits.</p>
+<ul>
+<li>Compare <code>maxFeePerGas</code> and <code>maxPriorityFeePerGas</code> on the pending transaction with the current gas price or base fee.</li>
+<li>If the max fee is below the current base fee, the transaction cannot be included yet. Replace it with the same nonce and a higher cap.</li>
+<li>If the gas limit is close to the estimate, add a modest buffer. Out-of-gas transactions can be included and then revert, which costs the fee and still uses the nonce.</li>
+<li>Check that the wallet has enough native gas token on that L2. A pending transaction can also reserve balance, making a later replacement look underfunded.</li>
+</ul>
+<p>A useful command against the L2 RPC:</p>
+<pre><code>cast gas-price --rpc-url &lt;L2_RPC_URL&gt;
+cast tx &lt;TX_HASH&gt; --rpc-url &lt;L2_RPC_URL&gt;
+cast nonce &lt;YOUR_ADDRESS&gt; --rpc-url &lt;L2_RPC_URL&gt;
+</code></pre>
+<p>If <code>cast tx</code> cannot find the hash, the transaction is not on that RPC's canonical chain. Try the explorer's RPC or another endpoint before rebroadcasting anything.</p>
+<h2>Apply the replacement rules</h2>
+<p>Replacing means sending another transaction with the same nonce and a higher fee. The recipient and value should match for a speed-up; a cancel is usually a zero-value transfer to yourself. Both need the same nonce and enough fee bump to be accepted.</p>
+<ul>
+<li>Wallets and nodes enforce a minimum bump above the old fee. Use the wallet's speed-up or cancel button first; it builds the replacement for you.</li>
+<li>You need native gas available for the replacement. The pending transaction's max cost may already be reserved by the wallet.</li>
+<li>If the original is included before the replacement lands, the replacement fails as a nonce-too-low transaction. That is harmless, but stop retrying.</li>
+<li>On some L2s, replacement behavior depends on the sequencer and RPC. Submit the replacement to the same RPC if possible, then check both hashes.</li>
+<li>A cancel transaction must be included to free the nonce. Until then, the original may still land.</li>
+</ul>
+<h2>Decide when to stop replacing</h2>
+<p>Work through the chain in order: hash, status, nonce, fee cap, balance, replacement. If the explorer says the transaction is included, the L2 has done its job. A bridge or app that still says pending is waiting on its own confirmation logic, not your nonce. When a bridge stays pending after inclusion, <a href="https://bridgebriefing.github.io/articles/bb-reading-bridge-post-mortems.html">How to Read a Bridge Post-Mortem</a> walks through the timelines and terms those reports use. Replacing an included transaction only creates errors.</p>
+<p>If the transaction is missing from the explorer and no replacement will broadcast, export the raw signed transaction if your wallet offers it and rebroadcast it through a working RPC. If the network is producing blocks slowly or the RPC is erroring, wait and retry rather than stacking fees.</p>
+<p>Final check: one hash per nonce, one nonce per slot. Clear the lowest blocked nonce first and the rest usually follows.</p></div>
+<aside class="author-box"><strong>Onchain Wire Support Desk</strong><span>Onchain Wire is a troubleshooting desk: what to do when a bridge transaction fails, stalls or shows the wrong token, and how to confirm that funds arrived.</span></aside>
+<section class="related"><h2>## related entries</h2><div class="rel-grid"><a class="rel-card" href="https://onchainwire.github.io/articles/ow-insufficient-funds-for-gas.html"><span class="rel-src">Onchain Wire</span><strong>Insufficient Funds for Gas — Why a New Chain Rejects Your Transfer</strong><span class="rel-meta">Troubleshooting · 2026-11-14</span></a>
+<a class="rel-card" href="https://onchainwire.github.io/articles/ow-tokens-arrived-wallet-zero.html"><span class="rel-src">Onchain Wire</span><strong>Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token</strong><span class="rel-meta">Troubleshooting · 2026-11-23</span></a>
+<a class="rel-card" href="https://web3chainnews.github.io/articles/wn-add-l2-network-to-wallet.html"><span class="rel-src">Web3 Chain News</span><strong>How to Add an L2 Network to Your Wallet Without Guessing</strong><span class="rel-meta">Guides · 2026-11-04</span></a></div></section>
+<p class="net-note">This desk is part of the <a href="#network">Crypto Bridge Desk network</a> — eight independent blogs covering bridges, routes and fees.</p>
+</article>
+</main>
+<footer class="site-footer" id="network"><div class="wrap">
+<div class="f-grid">
+<div class="f-about"><strong>Onchain Wire</strong><p>Onchain Wire is a troubleshooting desk: what to do when a bridge transaction fails, stalls or shows the wrong token, and how to confirm that funds arrived.</p></div>
+<div><h4>peer desks</h4><ul class="f-net"><li><a href="https://bridgebriefing.github.io/index.html">Bridge Briefing</a><span class="f-focus">Security &amp; Comparisons</span></li>
+<li><a href="https://web3chainnews.github.io/index.html">Web3 Chain News</a><span class="f-focus">Guides &amp; News</span></li>
+<li><a href="https://cryptoroutehq.github.io/index.html">CryptoRoute</a><span class="f-focus">Routes &amp; Chains</span></li>
+<li><a href="https://bridgepulse.pages.dev/index.html">Bridge Pulse</a><span class="f-focus">Basics</span></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/index.html">Ledger Lane</a><span class="f-focus">Fees &amp; Business</span></li>
+<li><a href="https://tokenroute.pages.dev/index.html">TokenRoute</a><span class="f-focus">Developers &amp; Product</span></li>
+<li><a href="https://blockbriefing.pages.dev/index.html">Block Briefing</a><span class="f-focus">Comparisons &amp; Timing</span></li></ul></div>
+<div><h4>Latest from the network</h4><ul class="f-pop"><li><a href="https://blockbriefing.pages.dev/articles/bl-l2-to-l2-faster.html">Why L2-to-L2 Can Be Faster Than L2-to-Ethereum</a></li>
+<li><a href="https://tokenroute.pages.dev/articles/tr-testing-bridge-flows.html">Testing Bridge Flows on Testnets — What Usually Breaks</a></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/articles/ll-exiting-l2-costs-more.html">Why Exiting an L2 Costs More Than Entering It</a></li>
+<li><a href="https://bridgepulse.pages.dev/articles/bp-what-happens-mid-transfer.html">Lock-and-Mint or Burn-and-Release: What Happens to Your Tokens Mid-Transfer</a></li></ul></div>
+</div>
+<div class="f-bottom"><span>© 2026 Onchain Wire · Independent crypto desk · Not financial advice.</span>
+<span><a href="../sitemap.xml">Sitemap</a> · <a href="../feed.xml">RSS</a> · <a href="../about.html">About</a></span></div>
+</div></footer>
+</body></html>
