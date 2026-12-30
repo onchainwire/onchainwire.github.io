@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token — Onchain Wire</title>
+<meta name="description" content="The bridge says delivered. The address matches. The wallet token list shows nothing, or a balance of zero. In most cases the tokens are on-chain and the wallet simply has not…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://onchainwire.github.io/articles/ow-tokens-arrived-wallet-zero.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Onchain Wire">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token — Onchain Wire">
+<meta property="og:description" content="The bridge says delivered. The address matches. The wallet token list shows nothing, or a balance of zero. In most cases the tokens are on-chain and the wallet simply has not…">
+<meta property="og:url" content="https://onchainwire.github.io/articles/ow-tokens-arrived-wallet-zero.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token — Onchain Wire">
+<meta name="twitter:description" content="The bridge says delivered. The address matches. The wallet token list shows nothing, or a balance of zero. In most cases the tokens are on-chain and the wallet simply has not…">
+<meta name="google-site-verification" content="nI6Y41ajfFB4yxgxfSoS1_y-zXlZExpaAFL_ACVQnuE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='3'%20fill='%230b0f0c'%20stroke='%234ade80'%20stroke-width='1.5'/%3E%3Ctext%20x='16'%20y='21'%20font-size='11'%20font-family='Consolas,monospace'%20font-weight='700'%20text-anchor='middle'%20fill='%234ade80'%3EOW%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="Onchain Wire" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="article:published_time" content="2026-11-23T15:30:00+00:00">
+<meta property="article:section" content="Troubleshooting">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://onchainwire.github.io/articles/ow-tokens-arrived-wallet-zero.html#article", "headline": "Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token", "description": "The bridge says delivered. The address matches. The wallet token list shows nothing, or a balance of zero. In most cases the tokens are on-chain and the wallet simply has not…", "datePublished": "2026-11-23T15:30:00+00:00", "dateModified": "2026-11-23T15:30:00+00:00", "inLanguage": "en", "articleSection": "Troubleshooting", "url": "https://onchainwire.github.io/articles/ow-tokens-arrived-wallet-zero.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://onchainwire.github.io/articles/ow-tokens-arrived-wallet-zero.html"}, "author": {"@type": "Organization", "name": "Onchain Wire Support Desk"}, "publisher": {"@type": "Organization", "name": "Onchain Wire", "url": "https://onchainwire.github.io/"}, "isPartOf": {"@type": "Blog", "name": "Onchain Wire", "url": "https://onchainwire.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onchainwire.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Archive", "item": "https://onchainwire.github.io/archive.html"}, {"@type": "ListItem", "position": 3, "name": "Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token", "item": "https://onchainwire.github.io/articles/ow-tokens-arrived-wallet-zero.html"}]}]}</script>
+</head>
+<body class="t-wire">
+<header class="wire-head"><div class="wrap">
+<div class="cmd"><span class="user">onchain@wire</span>:<span class="path">~</span>$ <span class="cmdtext">tail -f feed.log</span><span class="cursor">▊</span></div>
+<div class="wire-bar"><a class="wire-brand" href="../index.html">ONCHAIN WIRE</a>
+<nav><a href="../index.html">home</a><a href="../archive.html">archive</a><a href="../about.html">about</a><a href="../feed.xml">rss</a></nav>
+<span class="status">● LINK OK</span></div></div></header><main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="../archive.html">Archive</a><span>/</span><span class="crumb-here">Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token</span></nav>
+<article class="post">
+<header class="post-head"><span class="kicker">Troubleshooting</span>
+<h1>Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token</h1>
+<p class="dek">The bridge says delivered. The address matches. The wallet token list shows nothing, or a balance of zero. In most cases the tokens are on-chain and the wallet simply has not…</p>
+<div class="meta"><span>By Onchain Wire Support Desk</span><span class="dot">·</span><span>2026-11-23</span><span class="dot">·</span><span>5 min read</span></div></header>
+<div class="post-body"><h1>Tokens Arrived but Your Wallet Shows Zero — Importing the Right Token</h1>
+<p>The bridge says delivered. The address matches. The wallet token list shows nothing, or a balance of zero. In most cases the tokens are on-chain and the wallet simply has not been told to display them.</p>
+<p>A wallet does not discover every token automatically. It reads balances for tokens on its local list, and that list starts small. You need to verify the arrival on the explorer, then import the exact contract.</p>
+<p><em>Onchain Wire Support Desk</em></p>
+<h2>Separate a display gap from a missing transfer</h2>
+<p>Three states look similar but have different fixes.</p>
+<ul>
+<li>The wallet does not list the token at all. Likely a display issue. Import the token.</li>
+<li>The wallet lists the token with a zero balance. The wallet may be on the wrong network, using a stale RPC, or watching the wrong token contract.</li>
+<li>The explorer also shows zero for the token's <code>balanceOf</code> at your address. The transfer did not arrive as that token. Check the route, chain, address, and receipt.</li>
+</ul>
+<p>Start with the explorer for the destination chain. Do not use the source-chain explorer to prove a destination balance.</p>
+<h2>Verify the arrival on the destination explorer</h2>
+<ol>
+<li>Get the transaction hash from the sender or bridge. Open it on the destination network's explorer.</li>
+<li>Confirm the top-level status is success. If it failed or is still pending, there is no token balance to import yet.</li>
+<li>Open the token transfers section for the transaction. Find the transfer whose recipient is your address. Record the token contract address and the amount.</li>
+<li>Open your address page and check token holdings. Some explorers hide zero-value spam or small balances behind a toggle.</li>
+<li>If a contract handled the transfer, check internal transactions too. A successful call can forward tokens without a direct transfer from the sender.</li>
+<li>Compare the contract address with the token you expected. A bridged token can have a different address from the native token on the source chain, even with the same symbol. That split is normal, and <a href="https://web3chainnews.github.io/articles/wn-bridged-vs-native-tokens.html">Bridged vs Native Tokens — Why You End Up With Two Versions of the Same Coin</a> explains why both contracts exist and which one a route typically delivers.</li>
+</ol>
+<p>If the explorer shows the token at your address and the wallet does not, move to import. The chain state is already correct.</p>
+<h2>Import by contract address, not symbol</h2>
+<p>Token symbols are labels, not identities. Anyone can deploy a token called USDC or ETH on another contract. The contract address is what the wallet must watch.</p>
+<ol>
+<li>Copy the contract address from the verified token transfer on the explorer. Avoid copying from a chat message or search result.</li>
+<li>In the wallet choose "Import token" or "Add custom token", select the destination network, and paste the contract address.</li>
+<li>The wallet should fill in the symbol and decimals. If not, read both from the explorer token page or contract calls.</li>
+<li>Confirm the decimals match the token contract before trusting the displayed amount. A mismatch shifts the decimal point and can make a balance look almost zero.</li>
+<li>Hide or remove lookalike tokens with the same symbol that you did not receive.</li>
+</ol>
+<p>Command-line check for the three fields that matter:</p>
+<pre><code>cast call --rpc-url &lt;RPC_URL&gt; &lt;TOKEN_ADDRESS&gt; &quot;symbol()(string)&quot;
+cast call --rpc-url &lt;RPC_URL&gt; &lt;TOKEN_ADDRESS&gt; &quot;decimals()(uint8)&quot;
+cast call --rpc-url &lt;RPC_URL&gt; &lt;TOKEN_ADDRESS&gt; &quot;balanceOf(address)(uint256)&quot; &lt;YOUR_ADDRESS&gt;
+</code></pre>
+<p>All three calls come from the <a href="https://ethereum.org/developers/docs/standards/tokens/erc-20/">ERC-20 token standard</a>; the wallet reads the same functions when you import a token. If <code>balanceOf</code> returns a positive number, the tokens exist. If it returns zero, importing will only add a zero row.</p>
+<p>A wrapped token is still a token. If the transfer delivered WETH, the wallet needs WETH imported before it shows a balance; native ETH will stay unchanged until you unwrap it.</p>
+<h2>Check the network, RPC, and account</h2>
+<p>A correct token imported on the wrong network still reads zero. Check the chain ID in wallet settings against the explorer's chain, then check the RPC endpoint. A lagging RPC can return an old block height, so the wallet sees the pre-transfer state.</p>
+<ul>
+<li>Switch to another reliable RPC for the network and refresh.</li>
+<li>Make sure the account selected in the wallet matches the recipient address exactly. Watch-only and smart-account wallets can show a different address from the signer.</li>
+<li>If the tokens were sent to a smart account, import the token while viewing the smart account, not the signer EOA.</li>
+<li>Refresh the token list, or re-add the token after the RPC change.</li>
+</ul>
+<p>Never enter a seed phrase into a token site or an import form. Importing a token needs only a public contract address.</p>
+<h2>When the on-chain balance is actually zero</h2>
+<p>If <code>balanceOf</code> is zero, the import route is finished. Go back to the transfer.</p>
+<ul>
+<li>The receipt may be successful while the token transfer inside it failed or moved a different asset.</li>
+<li>The bridge may deliver a different representation, such as a wrapped or minted token, with another contract address.</li>
+<li>The destination chain or address may be wrong, especially when the wallet was switched mid-route.</li>
+<li>A bridge route can be complete on the source chain and still pending on the destination, waiting for finality or a relayer.</li>
+</ul>
+<p>Send the sender or bridge support the source hash, destination chain, destination address, and the explorer page for the destination transaction if one exists. Do not repeat the transfer until you know the first one did not arrive. One verified contract address clears most zero-balance reports, so start with the chain, then the contract, then the import form.</p></div>
+<aside class="author-box"><strong>Onchain Wire Support Desk</strong><span>Onchain Wire is a troubleshooting desk: what to do when a bridge transaction fails, stalls or shows the wrong token, and how to confirm that funds arrived.</span></aside>
+<section class="related"><h2>## related entries</h2><div class="rel-grid"><a class="rel-card" href="https://onchainwire.github.io/articles/ow-explorer-success-balance-unchanged.html"><span class="rel-src">Onchain Wire</span><strong>Explorer Says Success, Balance Unchanged — Wrapped ETH and Internal Transactions</strong><span class="rel-meta">Troubleshooting · 2026-12-02</span></a>
+<a class="rel-card" href="https://onchainwire.github.io/articles/ow-insufficient-funds-for-gas.html"><span class="rel-src">Onchain Wire</span><strong>Insufficient Funds for Gas — Why a New Chain Rejects Your Transfer</strong><span class="rel-meta">Troubleshooting · 2026-11-14</span></a>
+<a class="rel-card" href="https://cryptoroutehq.github.io/articles/cr-coming-back-to-ethereum.html"><span class="rel-src">CryptoRoute</span><strong>Coming Back to Ethereum: Withdrawal vs the Fast Path</strong><span class="rel-meta">Routes · 2026-11-24</span></a></div></section>
+<p class="net-note">This desk is part of the <a href="#network">Crypto Bridge Desk network</a> — eight independent blogs covering bridges, routes and fees.</p>
+</article>
+</main>
+<footer class="site-footer" id="network"><div class="wrap">
+<div class="f-grid">
+<div class="f-about"><strong>Onchain Wire</strong><p>Onchain Wire is a troubleshooting desk: what to do when a bridge transaction fails, stalls or shows the wrong token, and how to confirm that funds arrived.</p></div>
+<div><h4>peer desks</h4><ul class="f-net"><li><a href="https://bridgebriefing.github.io/index.html">Bridge Briefing</a><span class="f-focus">Security &amp; Comparisons</span></li>
+<li><a href="https://web3chainnews.github.io/index.html">Web3 Chain News</a><span class="f-focus">Guides &amp; News</span></li>
+<li><a href="https://cryptoroutehq.github.io/index.html">CryptoRoute</a><span class="f-focus">Routes &amp; Chains</span></li>
+<li><a href="https://bridgepulse.pages.dev/index.html">Bridge Pulse</a><span class="f-focus">Basics</span></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/index.html">Ledger Lane</a><span class="f-focus">Fees &amp; Business</span></li>
+<li><a href="https://tokenroute.pages.dev/index.html">TokenRoute</a><span class="f-focus">Developers &amp; Product</span></li>
+<li><a href="https://blockbriefing.pages.dev/index.html">Block Briefing</a><span class="f-focus">Comparisons &amp; Timing</span></li></ul></div>
+<div><h4>Latest from the network</h4><ul class="f-pop"><li><a href="https://blockbriefing.pages.dev/articles/bl-l2-to-l2-faster.html">Why L2-to-L2 Can Be Faster Than L2-to-Ethereum</a></li>
+<li><a href="https://tokenroute.pages.dev/articles/tr-testing-bridge-flows.html">Testing Bridge Flows on Testnets — What Usually Breaks</a></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/articles/ll-exiting-l2-costs-more.html">Why Exiting an L2 Costs More Than Entering It</a></li>
+<li><a href="https://bridgepulse.pages.dev/articles/bp-what-happens-mid-transfer.html">Lock-and-Mint or Burn-and-Release: What Happens to Your Tokens Mid-Transfer</a></li></ul></div>
+</div>
+<div class="f-bottom"><span>© 2026 Onchain Wire · Independent crypto desk · Not financial advice.</span>
+<span><a href="../sitemap.xml">Sitemap</a> · <a href="../feed.xml">RSS</a> · <a href="../about.html">About</a></span></div>
+</div></footer>
+</body></html>
