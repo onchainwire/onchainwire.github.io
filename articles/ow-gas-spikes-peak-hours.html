@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Transfers Slow Down at Peak Hours — Gas Spikes Explained — Onchain Wire</title>
+<meta name="description" content="A transfer that confirmed in seconds an hour ago now sits pending. The network is not necessarily congested everywhere, and the bridge may be fine. Block space is limited…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://onchainwire.github.io/articles/ow-gas-spikes-peak-hours.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Onchain Wire">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Why Transfers Slow Down at Peak Hours — Gas Spikes Explained — Onchain Wire">
+<meta property="og:description" content="A transfer that confirmed in seconds an hour ago now sits pending. The network is not necessarily congested everywhere, and the bridge may be fine. Block space is limited…">
+<meta property="og:url" content="https://onchainwire.github.io/articles/ow-gas-spikes-peak-hours.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Why Transfers Slow Down at Peak Hours — Gas Spikes Explained — Onchain Wire">
+<meta name="twitter:description" content="A transfer that confirmed in seconds an hour ago now sits pending. The network is not necessarily congested everywhere, and the bridge may be fine. Block space is limited…">
+<meta name="google-site-verification" content="nI6Y41ajfFB4yxgxfSoS1_y-zXlZExpaAFL_ACVQnuE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='3'%20fill='%230b0f0c'%20stroke='%234ade80'%20stroke-width='1.5'/%3E%3Ctext%20x='16'%20y='21'%20font-size='11'%20font-family='Consolas,monospace'%20font-weight='700'%20text-anchor='middle'%20fill='%234ade80'%3EOW%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="Onchain Wire" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="article:published_time" content="2026-12-20T10:25:00+00:00">
+<meta property="article:section" content="Explainer">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://onchainwire.github.io/articles/ow-gas-spikes-peak-hours.html#article", "headline": "Why Transfers Slow Down at Peak Hours — Gas Spikes Explained", "description": "A transfer that confirmed in seconds an hour ago now sits pending. The network is not necessarily congested everywhere, and the bridge may be fine. Block space is limited…", "datePublished": "2026-12-20T10:25:00+00:00", "dateModified": "2026-12-20T10:25:00+00:00", "inLanguage": "en", "articleSection": "Explainer", "url": "https://onchainwire.github.io/articles/ow-gas-spikes-peak-hours.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://onchainwire.github.io/articles/ow-gas-spikes-peak-hours.html"}, "author": {"@type": "Organization", "name": "Onchain Wire Support Desk"}, "publisher": {"@type": "Organization", "name": "Onchain Wire", "url": "https://onchainwire.github.io/"}, "isPartOf": {"@type": "Blog", "name": "Onchain Wire", "url": "https://onchainwire.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onchainwire.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Archive", "item": "https://onchainwire.github.io/archive.html"}, {"@type": "ListItem", "position": 3, "name": "Why Transfers Slow Down at Peak Hours — Gas Spikes Explained", "item": "https://onchainwire.github.io/articles/ow-gas-spikes-peak-hours.html"}]}]}</script>
+</head>
+<body class="t-wire">
+<header class="wire-head"><div class="wrap">
+<div class="cmd"><span class="user">onchain@wire</span>:<span class="path">~</span>$ <span class="cmdtext">tail -f feed.log</span><span class="cursor">▊</span></div>
+<div class="wire-bar"><a class="wire-brand" href="../index.html">ONCHAIN WIRE</a>
+<nav><a href="../index.html">home</a><a href="../archive.html">archive</a><a href="../about.html">about</a><a href="../feed.xml">rss</a></nav>
+<span class="status">● LINK OK</span></div></div></header><main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="../archive.html">Archive</a><span>/</span><span class="crumb-here">Why Transfers Slow Down at Peak Hours — Gas Spikes Explained</span></nav>
+<article class="post">
+<header class="post-head"><span class="kicker">Explainer</span>
+<h1>Why Transfers Slow Down at Peak Hours — Gas Spikes Explained</h1>
+<p class="dek">A transfer that confirmed in seconds an hour ago now sits pending. The network is not necessarily congested everywhere, and the bridge may be fine. Block space is limited…</p>
+<div class="meta"><span>By Onchain Wire Support Desk</span><span class="dot">·</span><span>2026-12-20</span><span class="dot">·</span><span>5 min read</span></div></header>
+<div class="post-body"><h1>Why Transfers Slow Down at Peak Hours — Gas Spikes Explained</h1>
+<p>A transfer that confirmed in seconds an hour ago now sits pending. The network is not necessarily congested everywhere, and the bridge may be fine. Block space is limited, and at busy moments more transactions compete for the same slots. Fees rise until some senders wait.</p>
+<p>"Peak hours" are local to each chain and each app. There is no single global rush hour. A token launch, a market move, a popular mint, or a wave of bridge withdrawals can fill blocks on one network while another stays quiet. The useful question is not the time, but where your transaction sits in the queue and what it bids.</p>
+<p><em>Onchain Wire Support Desk</em></p>
+<h2>A slow transfer is waiting in a queue</h2>
+<p>Block producers choose which pending transactions to include. On fee-market chains, they favor transactions that pay more per unit of block space. When demand is low, a modest fee clears quickly. When demand rises, the cheapest transactions wait for later blocks.</p>
+<p>Three numbers matter on EIP-1559 style chains. The base fee is set by the protocol and moves up or down with block fullness, following the rules in <a href="https://eips.ethereum.org/EIPS/eip-1559">the EIP-1559 fee market specification</a>. The priority fee is the tip you offer to be included sooner. Your maximum fee caps what you will pay. If the base fee climbs above your cap, your transaction cannot be included until the base fee falls or you replace the transaction with a higher cap.</p>
+<p>Legacy chains use a single gas price. The auction is the same idea with fewer knobs.</p>
+<h2>What actually rises during a spike</h2>
+<p>Several different queues can slow one transfer.</p>
+<ul>
+<li>Execution demand on the chain. Mints, swaps, liquidations, and airdrop claims consume block space. Bots bid aggressively and set the pace.</li>
+<li>Base fee movement. When blocks are fuller than the protocol target, the base fee rises block by block. A fee that was enough at signing can become too low within minutes.</li>
+<li>Priority fee competition. If everyone raises their tip, the clearing price rises with them.</li>
+<li>L1 data or settlement costs for an L2. L2 transactions pay for execution on the L2 and for posting or proving data on the layer below. A calm L2 can still get expensive when its settlement layer is busy.</li>
+<li>Bridge and app overhead. A bridge may batch transfers, wait for finality, rely on a relayer, or rebalance liquidity. None of those steps appear in your wallet's gas estimate.</li>
+</ul>
+<p>A transaction that is included but reverted still used block space and paid its fee. A transaction that never broadcast is not in the queue at all. Check inclusion before blaming congestion.</p>
+<h2>Read your pending transaction like a log</h2>
+<ol>
+<li>Find the hash and open the explorer for the sending chain. "Pending" means it is queued. "Not found" means it may never have reached a node.</li>
+<li>Read the transaction's gas price fields: <code>maxFeePerGas</code>, <code>maxPriorityFeePerGas</code>, and on legacy networks <code>gasPrice</code>. Compare them with the chain's current gas price, which you can query with <code>cast gas-price --rpc-url &lt;RPC_URL&gt;</code>.</li>
+<li>Check the base fee. If your maximum fee is below the next base fee, waiting alone will not fix it.</li>
+<li>For an L2, look for a fee breakdown in the explorer or wallet. L2 execution gas and L1 data gas are separate costs. Raising the L2 tip does not lower the data cost.</li>
+<li>If the explorer shows included, stop treating it as a gas problem. Check the bridge or app status for destination confirmation.</li>
+<li>If the bridge is the slow part, check whether the source transaction has reached finality and whether the route reports a destination transaction. A pending source transaction can be replaced; a confirmed one cannot be sped up by gas on the destination.</li>
+</ol>
+<h2>Wait, replace, or reroute</h2>
+<p>Waiting is cheapest when the transfer is not urgent and your fee cap still looks viable. Base fees usually retreat after a burst. <a href="https://ledgerlane-ehp.pages.dev/articles/ll-waiting-for-cheaper-gas.html">When Waiting for Cheaper Gas Actually Pays Off</a> weighs that patience against the cost of a delayed transfer. Watch the pending status rather than resending at a new nonce; a higher-nonce transaction cannot be included before the first on the same account.</p>
+<p>Replacing is for urgent transfers. Replace with the same nonce and a higher fee cap and tip. The original and replacement share one nonce, so only one can be included. A cancel is a replacement with a zero-value transfer to yourself. Do not replace once the explorer shows inclusion.</p>
+<p>Rerouting through another bridge or chain can help, but it creates a second transfer. Confirm the first route has not settled and can still be cancelled before starting a parallel path. Two successful transfers are harder to reverse than one slow one.</p>
+<h2>Keep a buffer for busy blocks</h2>
+<p>A fee cap set exactly at the current base fee leaves no room for the next block. Add a buffer when you need speed, and keep a little native gas in the wallet for replacements. On an L2, budget for the data fee too, since it can move independently of execution fees.</p>
+<p>Finally, check whether the slowdown is really a gas spike. Exchange withdrawals may batch, bridges may wait on finality or relayers, and a lagging RPC can show stale pending state. Slow is information. Read which queue your transfer is in before paying to leave it.</p></div>
+<aside class="author-box"><strong>Onchain Wire Support Desk</strong><span>Onchain Wire is a troubleshooting desk: what to do when a bridge transaction fails, stalls or shows the wrong token, and how to confirm that funds arrived.</span></aside>
+<section class="related"><h2>## related entries</h2><div class="rel-grid"><a class="rel-card" href="https://onchainwire.github.io/articles/ow-wrong-network-errors.html"><span class="rel-src">Onchain Wire</span><strong>What Wrong Network Errors Really Mean</strong><span class="rel-meta">Explainer · 2026-12-11</span></a>
+<a class="rel-card" href="https://onchainwire.github.io/articles/ow-explorer-success-balance-unchanged.html"><span class="rel-src">Onchain Wire</span><strong>Explorer Says Success, Balance Unchanged — Wrapped ETH and Internal Transactions</strong><span class="rel-meta">Troubleshooting · 2026-12-02</span></a>
+<a class="rel-card" href="https://web3chainnews.github.io/articles/wn-first-l2-transfer-checklist.html"><span class="rel-src">Web3 Chain News</span><strong>Your First L2 Transfer — A Pre-Flight Checklist</strong><span class="rel-meta">Guides · 2026-12-19</span></a></div></section>
+<p class="net-note">This desk is part of the <a href="#network">Crypto Bridge Desk network</a> — eight independent blogs covering bridges, routes and fees.</p>
+</article>
+</main>
+<footer class="site-footer" id="network"><div class="wrap">
+<div class="f-grid">
+<div class="f-about"><strong>Onchain Wire</strong><p>Onchain Wire is a troubleshooting desk: what to do when a bridge transaction fails, stalls or shows the wrong token, and how to confirm that funds arrived.</p></div>
+<div><h4>peer desks</h4><ul class="f-net"><li><a href="https://bridgebriefing.github.io/index.html">Bridge Briefing</a><span class="f-focus">Security &amp; Comparisons</span></li>
+<li><a href="https://web3chainnews.github.io/index.html">Web3 Chain News</a><span class="f-focus">Guides &amp; News</span></li>
+<li><a href="https://cryptoroutehq.github.io/index.html">CryptoRoute</a><span class="f-focus">Routes &amp; Chains</span></li>
+<li><a href="https://bridgepulse.pages.dev/index.html">Bridge Pulse</a><span class="f-focus">Basics</span></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/index.html">Ledger Lane</a><span class="f-focus">Fees &amp; Business</span></li>
+<li><a href="https://tokenroute.pages.dev/index.html">TokenRoute</a><span class="f-focus">Developers &amp; Product</span></li>
+<li><a href="https://blockbriefing.pages.dev/index.html">Block Briefing</a><span class="f-focus">Comparisons &amp; Timing</span></li></ul></div>
+<div><h4>Latest from the network</h4><ul class="f-pop"><li><a href="https://blockbriefing.pages.dev/articles/bl-l2-to-l2-faster.html">Why L2-to-L2 Can Be Faster Than L2-to-Ethereum</a></li>
+<li><a href="https://tokenroute.pages.dev/articles/tr-testing-bridge-flows.html">Testing Bridge Flows on Testnets — What Usually Breaks</a></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/articles/ll-exiting-l2-costs-more.html">Why Exiting an L2 Costs More Than Entering It</a></li>
+<li><a href="https://bridgepulse.pages.dev/articles/bp-what-happens-mid-transfer.html">Lock-and-Mint or Burn-and-Release: What Happens to Your Tokens Mid-Transfer</a></li></ul></div>
+</div>
+<div class="f-bottom"><span>© 2026 Onchain Wire · Independent crypto desk · Not financial advice.</span>
+<span><a href="../sitemap.xml">Sitemap</a> · <a href="../feed.xml">RSS</a> · <a href="../about.html">About</a></span></div>
+</div></footer>
+</body></html>
